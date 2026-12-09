@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المالك | بيبو كلوزيس</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="top-strip">
+    <span class="badge-gold">إدارة بيبو كلوزيس</span>
+    <span>حماية قوية · جلسات مشفرة · تعديل فوري للموديلات والأسعار</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">BC</div>
+        <div>
+          <div class="brand-title">إدارة محل بيبو كلوزيس</div>
+          <div class="brand-sub">نزّل موديلاتك، حدد الأسعار، وتابع المحفظة وشحن أرامكس</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/" class="btn btn-outline btn-sm">افتح المتجر</a>
+        <button class="btn btn-danger btn-sm" id="btn-logout" style="display:none;">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-layout">
+    <!-- Login View -->
+    <section id="login-view" style="max-width:440px; margin:40px auto;">
+      <div class="panel-card">
+        <h2 style="margin-bottom:6px; font-weight:900;">دخول مالك المتجر</h2>
+        <p style="color:var(--ink-muted); font-size:0.9rem; margin-bottom:18px;">أدخل بيانات الدخول لإدارة الموديلات والأسعار والطلبات.</p>
+        <form id="login-form" style="display:grid; gap:14px;">
+          <div class="form-group">
+            <label class="form-label">اسم المستخدم</label>
+            <input class="input" type="text" id="lg-user" required autocomplete="username" placeholder="admin">
+          </div>
+          <div class="form-group">
+            <label class="form-label">كلمة المرور</label>
+            <input class="input" type="password" id="lg-pass" required autocomplete="current-password" placeholder="••••••••">
+          </div>
+          <div id="lg-error" class="alert alert-danger" style="display:none;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">دخول آمن للوحة التحكم</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" style="display:none;">
+      <div id="must-change-banner" class="alert alert-warning" style="display:none;">
+        تنبيه أمني: أنت تستخدم كلمة المرور الافتراضية الأولية. يُرجى تغييرها فوراً من تبويب <strong>الأمان وكلمة المرور</strong> لحماية متجرك.
+      </div>
+
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="tabs-bar">
+        <button class="pill active" data-tab="tab-products">الموديلات والأسعار</button>
+        <button class="pill" data-tab="tab-orders">الطلبات والمحافظ وأرامكس</button>
+        <button class="pill" data-tab="tab-settings">المحفظة والشحن وأرامكس</button>
+        <button class="pill" data-tab="tab-security">الأمان وسجل الحماية</button>
+      </div>
+
+      <!-- Tab 1: Products & Pricing -->
+      <div id="tab-products" class="tab-pane">
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div>
+              <h3 style="font-weight:900;">إدارة الموديلات وتعديل الأسعار</h3>
+              <p style="font-size:0.86rem; color:var(--ink-muted);">أضف موديلات جديدة أولاً بأول، أو عدّل السعر والخصم والمخزون مباشرة من الجدول.</p>
+            </div>
+            <button class="btn btn-gold" id="btn-open-new-product">+ إضافة موديل جديد</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الموديل</th>
+                  <th>القسم</th>
+                  <th>السعر الأساسي (ج.م)</th>
+                  <th>سعر الخصم (0 = لا يوجد)</th>
+                  <th>المخزون</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Orders -->
+      <div id="tab-orders" class="tab-pane" style="display:none;">
+        <div class="panel-card">
+          <h3 style="font-weight:900; margin-bottom:14px;">الطلبات الواردة والتحصيل والشحن</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل والعنوان</th>
+                  <th>الموديلات</th>
+                  <th>الإجمالي</th>
+                  <th>الدفع والمحفظة</th>
+                  <th>الشحن (Aramex)</th>
+                  <th>حالة الطلب</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Settings -->
+      <div id="tab-settings" class="tab-pane" style="display:none;">
+        <form id="settings-form">
+          <div class="panel-card">
+            <h3 style="font-weight:900; margin-bottom:14px;">بيانات المتجر والدفع عند الاستلام</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">اسم المتجر</label>
+                <input class="input" type="text" id="st-name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">رقم هاتف الدعم</label>
+                <input class="input" type="text" id="st-phone">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">الوصف المختصر (Tagline)</label>
+                <input class="input" type="text" id="st-tagline">
+              </div>
+              <div class="form-group">
+                <label class="form-label">تفعيل الدفع عند الاستلام (COD)</label>
+                <select class="select" id="st-cod-enabled">
+                  <option value="true">مفعل</option>
+                  <option value="false">معطل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">رسوم إضافية للدفع عند الاستلام (ج.م)</label>
+                <input class="input" type="number" min="0" step="1" id="st-cod-fee">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="font-weight:900; margin-bottom:8px;">حسابات المحافظ الإلكترونية الخاصة بك</h3>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">أدخل أرقام محافظك (فودافون كاش، اتصالات كاش، أورنج كاش) التي سيحوّل عليها العملاء.</p>
+            <div id="wallets-editor" style="display:grid; gap:12px;"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="font-weight:900; margin-bottom:8px;">أسعار الشحن حسب المحافظة</h3>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">حدد تكلفة الشحن ومدة التوصيل لكل محافظة.</p>
+            <div id="govs-editor" style="display:grid; gap:10px;"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="font-weight:900; margin-bottom:8px;">ربط شركة الشحن أرامكس (Aramex API)</h3>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">في وضع التجربة المحلي يتم إصدار بوالص شحن تجريبية فوراً. عند امتلاك حساب تاجر لدى أرامكس، فعّل الوضع الفعلي وأدخل بيانات الـ API.</p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">وضع التشغيل</label>
+                <select class="select" id="arx-live">
+                  <option value="false">وضع التجربة المحلي (Sandbox)</option>
+                  <option value="true">الربط الفعلي مع خادم أرامكس (Live API)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Account Entity (مثال: CAI)</label>
+                <input class="input" type="text" id="arx-entity">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Aramex UserName</label>
+                <input class="input" type="text" id="arx-user">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Aramex Password (اتركه فارغاً للإبقاء على الحالي)</label>
+                <input class="input" type="password" id="arx-pass" placeholder="••••••••">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Account Number</label>
+                <input class="input" type="text" id="arx-acc">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Account PIN (اتركه فارغاً للإبقاء على الحالي)</label>
+                <input class="input" type="password" id="arx-pin" placeholder="••••">
+              </div>
+              <div class="form-group">
+                <label class="form-label">مدينة الراسل (Origin City)</label>
+                <input class="input" type="text" id="arx-city">
+              </div>
+              <div class="form-group">
+                <label class="form-label">هاتف الراسل</label>
+                <input class="input" type="text" id="arx-phone">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">عنوان المخزن / الاستلام</label>
+                <input class="input" type="text" id="arx-addr">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%;">حفظ كافة الإعدادات</button>
+        </form>
+      </div>
+
+      <!-- Tab 4: Security & Audit Logs -->
+      <div id="tab-security" class="tab-pane" style="display:none;">
+        <div class="panel-card">
+          <h3 style="font-weight:900; margin-bottom:12px;">تغيير بيانات دخول المالك</h3>
+          <form id="password-form" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">كلمة المرور الحالية *</label>
+              <input class="input" type="password" id="pw-current" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">اسم المستخدم الجديد (اختياري)</label>
+              <input class="input" type="text" id="pw-new-user" placeholder="اتركه فارغاً لعدم التغيير">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">كلمة المرور الجديدة (8 أحرف على الأقل) *</label>
+              <input class="input" type="password" id="pw-new" required minlength="8">
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">تحديث كلمة المرور وتدوير الجلسات</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="font-weight:900; margin-bottom:12px;">سجل التدقيق الأمني (Security Audit Log)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت (UTC)</th>
+                  <th>الحدث</th>
+                  <th>عنوان IP</th>
+                  <th>التفاصيل</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Editor Modal -->
+  <div class="backdrop" id="prod-modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="pe-title">إضافة موديل جديد</h3>
+        <button class="modal-close" id="btn-close-pe">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="prod-form" class="form-grid">
+          <input type="hidden" id="pe-id">
+          <div class="form-group full">
+            <label class="form-label">اسم الموديل *</label>
+            <input class="input" type="text" id="pe-name" required placeholder="مثال: سويتشيرت شتوي أوفر سايز">
+          </div>
+          <div class="form-group">
+            <label class="form-label">النوع / القسم (اختر أو اكتب نوع جديد) *</label>
+            <input class="input" type="text" id="pe-cat" list="cat-suggestions" required placeholder="مثال: كاجوال، تيشيرتات، حريمي...">
+            <datalist id="cat-suggestions">
+              <option value="كاجوال">
+              <option value="رجالي">
+              <option value="حريمي">
+              <option value="أطفال">
+              <option value="تيشيرتات">
+              <option value="هوديز وسويتشيرت">
+              <option value="جينز وبناطيل">
+              <option value="أحذية وإكسسوارات">
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label">المخزون (عدد القطع) *</label>
+            <input class="input" type="number" min="0" id="pe-stock" value="20" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">السعر الأساسي (ج.م) *</label>
+            <input class="input" type="number" min="1" step="0.5" id="pe-price" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">سعر الخصم (اتركه 0 بدون خصم)</label>
+            <input class="input" type="number" min="0" step="0.5" id="pe-sale" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">المقاسات (مفصولة بفاصلة)</label>
+            <input class="input" type="text" id="pe-sizes" value="M, L, XL, XXL">
+          </div>
+          <div class="form-group">
+            <label class="form-label">الألوان (مفصولة بفاصلة)</label>
+            <input class="input" type="text" id="pe-colors" value="أسود, بيج, رمادي">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">الوصف والخامة</label>
+            <textarea class="textarea" rows="3" id="pe-desc" placeholder="تفاصيل القماش، المقاس، وتعليمات الغسيل"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">رفع صورة الموديل من جهازك</label>
+            <input class="input" type="file" id="pe-file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <small id="pe-upload-status" style="color:var(--success); font-weight:700;"></small>
+          </div>
+          <div class="form-group">
+            <label class="form-label">أو مسار الصورة الحالي</label>
+            <input class="input" type="text" id="pe-img-url" value="/assets/model-hoodie.svg">
+          </div>
+          <div class="form-group">
+            <label class="form-label">موديل مميز في الواجهة؟</label>
+            <select class="select" id="pe-featured">
+              <option value="true">نعم - مميز</option>
+              <option value="false">عادي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">حالة العرض بالمتجر</label>
+            <select class="select" id="pe-active">
+              <option value="true">ظاهر للعملاء</option>
+              <option value="false">مخفي مؤقتاً</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-gold" style="width:100%;">حفظ الموديل</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>

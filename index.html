@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيبو كلوزيس | ملابس جاهزة</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="top-strip">
+    <span class="badge-gold">شحن أرامكس لكل المحافظات</span>
+    <span>ادفع بالمحفظة (فودافون كاش / اتصالات / أورنج) أو عند الاستلام</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">BC</div>
+        <div>
+          <div class="brand-title" id="hdr-store-name">بيبو كلوزيس</div>
+          <div class="brand-sub" id="hdr-store-tagline">أحلى موديلات اللبس الجاهز بأحسن سعر</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="btn-open-track">تابع أوردرك</button>
+        <a class="btn btn-outline btn-sm" href="/admin">إدارة المحل</a>
+        <button class="btn btn-primary cart-btn" id="btn-open-cart">
+          <span>الشنطة</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">جديد بيبو كلوزيس · موديلات بتتجدد أول بأول</span>
+        <h1>لبس شيك ومريح لكل يوم.. وبسعر على قد الإيد</h1>
+        <p id="hero-desc">تفرج على الموديلات الموجودة، اختار مقاسك ولونك، وحط في الشنطة. هنوصل لك الأوردر لحد باب البيت مع أرامكس، وتقدر تدفع بالمحفظة أو لما تستلم.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-gold">شوف الموديلات</a>
+          <button class="btn btn-outline" id="btn-hero-track">تابع أوردر قديم</button>
+        </div>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div class="trust-icon">✓</div>
+          <div><strong>شحن أرامكس السريع:</strong> بنشحن لكل محافظات مصر برقم تتبع واضح.</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">✓</div>
+          <div><strong>دفع سهل ومضمون:</strong> حوّل على محفظة المتجر أو ادفع للمندوب عند الاستلام.</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">✓</div>
+          <div><strong>خامات مضمونة:</strong> صور ومقاسات واضحة وموديلات جديدة بتنزل أول بأول.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="controls-bar">
+        <div class="category-pills" id="category-pills"></div>
+        <div class="search-sort">
+          <input type="search" class="input search-box" id="search-input" placeholder="دوّر على موديل معين...">
+          <select class="select sort-box" id="sort-select">
+            <option value="featured">الأحدث والمميز</option>
+            <option value="price-asc">الأرخص أولاً</option>
+            <option value="price-desc">الأغلى أولاً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong id="ftr-store-name">بيبو كلوزيس</strong> · لبس جاهز لكل يوم · الشحن عبر <strong>Aramex</strong></p>
+      <p id="ftr-support" style="margin-top:6px; font-size:0.86rem;"></p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop">
+    <div class="drawer" role="dialog" aria-label="شنطة المشتريات">
+      <div class="modal-header">
+        <h3>شنطتك</h3>
+        <button class="modal-close" id="btn-close-cart">✕</button>
+      </div>
+      <div class="drawer-items" id="cart-items"></div>
+      <div class="drawer-footer">
+        <div class="summary-line" style="margin-bottom:12px;">
+          <span>إجمالي القطع:</span>
+          <strong id="cart-subtotal">0 ج.م</strong>
+        </div>
+        <button class="btn btn-gold" style="width:100%;" id="btn-go-checkout">كمل الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div class="backdrop" id="product-modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="pm-title">تفاصيل الموديل</h3>
+        <button class="modal-close" id="btn-close-pm">✕</button>
+      </div>
+      <div class="modal-body" id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="backdrop" id="checkout-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>تأكيد الأوردر والشحن</h3>
+        <button class="modal-close" id="btn-close-checkout">✕</button>
+      </div>
+      <div class="modal-body" id="checkout-body">
+        <form id="checkout-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">اسمك إيه؟ *</label>
+              <input class="input" type="text" id="co-name" required placeholder="مثال: أحمد محمد">
+            </div>
+            <div class="form-group">
+              <label class="form-label">رقم الموبايل *</label>
+              <input class="input" type="tel" id="co-phone" required placeholder="01xxxxxxxxx">
+            </div>
+            <div class="form-group">
+              <label class="form-label">المحافظة *</label>
+              <select class="select" id="co-gov" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">المنطقة / المدينة *</label>
+              <input class="input" type="text" id="co-city" required placeholder="مثال: مدينة نصر">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">العنوان بالتفصيل *</label>
+              <input class="input" type="text" id="co-address" required placeholder="الشارع، العمارة، الدور، أو أقرب علامة">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">عندك أي ملاحظات للمندوب؟ (اختياري)</label>
+              <input class="input" type="text" id="co-notes" placeholder="مثال: كلمني قبل ما توصل">
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label">تحب تدفع إزاي؟ *</label>
+              <select class="select" id="co-payment-method">
+                <option value="wallet">بالمحفظة (فودافون كاش / اتصالات / أورنج)</option>
+                <option value="cod">الدفع عند الاستلام للمندوب</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="co-wallet-section" class="wallet-box">
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="form-label">اختار المحفظة اللي هتحوّل عليها:</label>
+              <select class="select" id="co-wallet-provider"></select>
+            </div>
+            <div class="wallet-number-row">
+              <span id="co-wallet-number-display">-</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-wallet">نسخ الرقم</button>
+            </div>
+            <p id="co-wallet-instructions" style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:12px;"></p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">رقم المحفظة اللي حوّلت منها *</label>
+                <input class="input" type="tel" id="co-wallet-sender" placeholder="01xxxxxxxxx">
+              </div>
+              <div class="form-group">
+                <label class="form-label">رقم عملية التحويل *</label>
+                <input class="input" type="text" id="co-wallet-txref" placeholder="الرقم اللي في رسالة التأكيد">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">صورة التحويل / سكرين شوت (اختياري)</label>
+                <input class="input" type="file" id="co-receipt-file" accept="image/png,image/jpeg,image/webp,image/gif">
+                <small id="co-receipt-status" style="color:var(--success); font-weight:700;"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-line"><span>حساب القطع:</span><strong id="co-sum-sub">0 ج.م</strong></div>
+            <div class="summary-line"><span>شحن أرامكس (<span id="co-sum-days">-</span>):</span><strong id="co-sum-ship">0 ج.م</strong></div>
+            <div class="summary-line" id="co-sum-cod-row" style="display:none;"><span>رسوم الدفع عند الاستلام:</span><strong id="co-sum-cod">0 ج.م</strong></div>
+            <div class="summary-line summary-total"><span>الإجمالي كله:</span><strong id="co-sum-total">0 ج.م</strong></div>
+          </div>
+
+          <div id="co-error" class="alert alert-danger" style="display:none;"></div>
+          <button type="submit" class="btn btn-gold" style="width:100%;" id="btn-submit-order">أكّد الأوردر دلوقتي</button>
+        </form>
+        <div id="co-success-box" style="display:none; text-align:center; padding:12px 0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="backdrop" id="track-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>تابع أوردرك</h3>
+        <button class="modal-close" id="btn-close-track">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="track-form" class="form-grid" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label class="form-label">رقم الأوردر</label>
+            <input class="input" type="text" id="tr-code" required placeholder="مثال: BEBO-1001">
+          </div>
+          <div class="form-group">
+            <label class="form-label">رقم تليفونك</label>
+            <input class="input" type="tel" id="tr-phone" required placeholder="01xxxxxxxxx">
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary" style="width:100%;">شوف وصل لفين</button>
+          </div>
+        </form>
+        <div id="track-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
