@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4e6"/><stop offset="100%" stop-color="#f7dfc2"/></linearGradient></defs>
+  <rect width="400" height="480" fill="url(#bg)"/>
+  <path d="M148 118 L252 118 L302 182 L276 208 L250 175 L250 264 L150 264 L150 175 L124 208 L98 182 Z" fill="#1b3a61"/>
+  <rect x="168" y="168" width="64" height="22" rx="6" fill="#f3b63a"/>
+  <path d="M154 274 L246 274 L258 372 L212 372 L200 318 L188 372 L142 372 Z" fill="#152d4c"/>
+  <text x="200" y="425" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#5e4727">BEBO CLOTHES · KIDS SET</text>
+</svg>

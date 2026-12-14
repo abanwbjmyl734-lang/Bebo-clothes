@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#edf1f5"/><stop offset="100%" stop-color="#d4dde7"/></linearGradient></defs>
+  <rect width="400" height="480" fill="url(#bg)"/>
+  <path d="M135 110 L175 100 L200 132 L225 100 L265 110 L325 185 L290 220 L265 185 L265 360 L135 360 L135 185 L110 220 L75 185 Z" fill="#254268"/>
+  <polygon points="175,100 200,132 162,145" fill="#f7f4ee"/>
+  <polygon points="225,100 200,132 238,145" fill="#f7f4ee"/>
+  <line x1="200" y1="132" x2="200" y2="360" stroke="#182c47" stroke-width="4"/>
+  <rect x="150" y="190" width="38" height="42" rx="4" fill="#1e3657" stroke="#85a2c7" stroke-width="2"/>
+  <rect x="212" y="190" width="38" height="42" rx="4" fill="#1e3657" stroke="#85a2c7" stroke-width="2"/>
+  <text x="200" y="425" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#2c3f56">BEBO CLOTHES · SHERPA DENIM</text>
+</svg>
